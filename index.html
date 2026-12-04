@@ -231,6 +231,51 @@ html[data-theme="light"] .mini-facts li::before{background:#a8590f}
 .fact-frame::before{content:"";position:absolute;inset:6px;border:2px dotted rgba(255,240,200,.9);border-radius:8px;pointer-events:none}
 .fact-frame img{display:block;max-width:100%;height:auto;border-radius:3px;border:2px solid #2a1608}
 .fact-cap{padding:.7rem 0 0;font-size:.85rem;opacity:.8;text-align:center}
+
+/* ---- Тестовые задания ---- */
+.tests-entry{display:flex;align-items:baseline;gap:1.2rem;margin:0 0 2.5rem;padding:1.15rem 1.2rem;border:1px solid var(--border);border-radius:22px;background:var(--panel);text-decoration:none;color:inherit;cursor:pointer;transition:border-color var(--ease),background-color var(--ease)}
+.tests-entry:hover{border-color:var(--gold);background:var(--panel-2)}
+.tests-entry .num{flex-shrink:0;min-width:2.2rem;font-family:var(--font-head);font-weight:300;font-size:1.6rem;line-height:1;color:var(--gold)}
+.tests-entry .body{flex:1;min-width:0}
+.tests-entry h3{font-family:var(--font-head);font-weight:400;font-size:clamp(1.2rem,3vw,1.5rem);line-height:1.25;color:var(--text);margin-bottom:.2rem}
+.tests-entry:hover h3{color:var(--gold)}
+.tests-entry .date{display:block;font-size:.82rem;color:var(--muted)}
+.tests-entry .go{color:var(--faint);transition:transform var(--ease),color var(--ease)}
+.tests-entry:hover .go{color:var(--gold);transform:translateX(4px)}
+.tests-link{display:inline-block;margin:-.2rem 0 1rem;font-size:.8rem;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px}
+.tests-link:hover{color:var(--gold);border-color:var(--gold)}
+.tests-page .page-title{padding-right:0}
+.tests-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1rem}
+.tests-filters .chip{padding:.3rem .95rem;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:.78rem;cursor:pointer;transition:var(--ease)}
+.tests-filters .chip:hover{border-color:var(--gold);color:var(--gold)}
+.tests-filters .chip.active{border-color:var(--gold);background:var(--panel);color:var(--gold)}
+.tests-select,.pick-sel{padding:.35rem .8rem;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);font:inherit;font-size:.8rem;cursor:pointer;max-width:100%}
+.tests-select:focus,.pick-sel:focus{outline:none;border-color:var(--gold)}
+.tests-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin:0 0 1.5rem;padding:.7rem 1.1rem;border:1px solid var(--border);border-radius:16px;font-size:.82rem;color:var(--muted)}
+.tests-summary strong{color:var(--gold);font-weight:600}
+.tests-reset{padding:.3rem .9rem;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:.75rem;cursor:pointer}
+.tests-reset:hover{border-color:var(--red);color:var(--red)}
+.test{margin-bottom:1rem;padding:1.4rem 1.6rem;background:var(--panel);border:1px solid var(--border);border-radius:22px}
+.test.hidden{display:none}
+.test-head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.8rem}
+.test-kind{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.test-items{list-style:none;margin:0 0 .9rem}
+.test-items li{margin-bottom:.45rem;line-height:1.65;font-size:.92rem}
+.test-items .ltr{font-family:var(--font-head);color:var(--gold);margin-right:.35rem}
+.blank{display:inline-block;min-width:4.5rem;border-bottom:1px solid var(--faint);vertical-align:baseline;margin:0 .15rem}
+.test-opts-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:.4rem}
+.test-opts{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.35rem 1rem;margin:0 0 1rem;font-size:.86rem;line-height:1.5}
+.test-opts .opt-n{display:inline-block;min-width:1.4rem;font-family:var(--font-head);color:var(--red)}
+.picks{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem}
+.pick{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-head);font-size:1.05rem;color:var(--gold)}
+.pick-sel{min-width:3.6rem;font-family:var(--font-body);font-size:.88rem}
+.pick-sel.correct{border-color:var(--ok)}
+.pick-sel.wrong{border-color:var(--red)}
+.test .check-btn{margin-left:auto}
+.test-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;font-size:.74rem;color:var(--faint)}
+.test-tags a{padding:.15rem .7rem;border:1px solid var(--border);border-radius:999px;color:var(--muted);text-decoration:none}
+.test-tags a:hover{border-color:var(--gold);color:var(--gold)}
+@media (max-width:640px){.test{padding:1.1rem 1rem;border-radius:18px}.tests-entry{gap:.8rem;padding:1rem}.test .check-btn{margin-left:0}}
 </style>
 </head>
 <body>
@@ -788,6 +833,9 @@ wrap.appendChild(header);
 const searchBox = el('div', 'search-box');
 searchBox.innerHTML = '<input type="text" class="search-input" id="searchInput" placeholder="Поиск: битва, командующий, §33, страница 374..." autocomplete="off"><span class="search-icon">' + SEARCH_ICON_SVG + '</span><div class="search-hint"><span class="hint-item" data-q="Сталинград">Сталинград</span><span class="hint-item" data-q="Жуков">Жуков</span><span class="hint-item" data-q="§33">§33</span><span class="hint-item" data-q="374">374</span><span class="hint-item" data-q="1944">1944</span></div>';
 wrap.appendChild(searchBox);
+const testsEntry = el('a', 'tests-entry'); testsEntry.href = '#/tasks';
+testsEntry.innerHTML = '<span class="num">✦</span><div class="body"><h3>Тестовые задания</h3><span class="date">Сопоставление и пропуски · ' + TESTS.length + ' заданий по Великой Отечественной войне</span></div><span class="go">→</span>';
+wrap.appendChild(testsEntry);
 const byYear = {}; BATTLES.forEach(b => { if(!byYear[b.year]) byYear[b.year] = []; byYear[b.year].push(b); });
 const listRoot = el('div', 'battles-list');
 Object.keys(byYear).sort().forEach(year => {
@@ -874,7 +922,8 @@ const outcome = el('div', 'section outcome');
 outcome.innerHTML = '<div class="section-label">Итог</div><p class="section-text">' + escapeHtml(b.outcome) + '</p>';
 wrap.appendChild(outcome);
 const tasks = el('div', 'section tasks');
-let tasksHTML = '<div class="section-label">Задания в формате ФИПИ</div>';
+const nTests = countTests(b.id);
+let tasksHTML = '<div class="section-label">Проверь себя</div>' + (nTests ? '<a class="tests-link" href="#/tasks/' + b.id + '">Тестовые задания по этой теме: ' + nTests + ' →</a>' : '');
 b.tasks.forEach((t, i) => {
 tasksHTML += '<div class="task" data-answer="' + escapeHtml(t.answer) + '"><p class="task-q"><span class="task-num">' + String(i+1).padStart(2,'0') + '</span>' + escapeHtml(t.q) + '</p><div class="answer-row"><input type="text" class="answer-input" placeholder="Введите ответ..."><button class="check-btn">Проверить</button></div><div class="result"></div></div>';
 });
@@ -906,10 +955,123 @@ input.addEventListener('input', () => { input.classList.remove('correct','wrong'
 });
 }
 
+
+const TESTS = [{"id":"q42164D","type":"gap","items":[{"l":"А","t":"Военный парад на Красной площади 7 ноября 1941 г. принимал один из первых Маршалов Советского Союза – __________."},{"l":"Б","t":"Красная армия впервые вышла к западной Государственной границе СССР в ходе Великой Отечественной войны в __________ году."},{"l":"В","t":"Оборону __________ осуществляли войска 62-й и 64-й армий под командованием соответственно В.И. Чуйкова и М.С. Шумилова."}],"options":["1944","Сталинград","М.В. Фрунзе","Москва","С.М. Будённый","1945"],"answer":"512","battles":["moscow","dnepr-karpaty","stalingrad"]},{"id":"q6D9FF9","type":"gap","items":[{"l":"А","t":"Указом Президиума Верховного Совета СССР от 22 июня 1941 г., с 23 июня была объявлена __________ военнообязанных, поставившая под ружьё дополнительно 5,3 млн человек."},{"l":"Б","t":"Операция «Багратион» началась в июне __________ г."},{"l":"В","t":"26 июня 1941 г. экипаж капитана __________ направил свой объятый пламенем бомбардировщик на колонну вражеской техники, уничтожив её."}],"options":["О.В. Кошевой","эвакуация","1943","мобилизация","Н.Ф. Гастелло","1944"],"answer":"465","battles":["bagration"]},{"id":"qDB590F","type":"gap","items":[{"l":"А","t":"В водружении Знамени Победы над рейхстагом участвовал __________."},{"l":"Б","t":"Название «Дорога жизни» непосредственно связано с обороной города __________."},{"l":"В","t":"Нападение фашистской Германии на СССР произошло в __________ 1941 г."}],"options":["Сталинград","М.В. Кантария","июнь","А.М. Матросов","Ленинград","май"],"answer":"253","battles":["berlin","leningrad"]},{"id":"q3DDA0F","type":"gap","items":[{"l":"А","t":"Командиром крупного партизанского соединения в годы Великой Отечественной войны был __________."},{"l":"Б","t":"Сталинградская битва началась в __________ 1942 г."},{"l":"В","t":"Вопрос об открытии Второго фронта в Европе обсуждался на __________ конференции."}],"options":["В.Г. Клочков","Тегеранская","июль","Ялтинская","С.А. Ковпак","декабрь"],"answer":"532","battles":["stalingrad"]},{"id":"q31360F","type":"gap","items":[{"l":"А","t":"Советский генерал, которого в концлагере Маутхаузен в числе других заключённых фашисты поливали водой на морозе, пока он не погиб, – __________."},{"l":"Б","t":"Блокада Ленинграда началась в __________ 1941 г."},{"l":"В","t":"16 апреля 1945 г. началась битва за __________."}],"options":["Берлин","Кёнигсберг","В.Г. Клочков","сентябрь","Д.М. Карбышев","июнь"],"answer":"541","battles":["leningrad","berlin"]},{"id":"q419371","type":"gap","items":[{"l":"А","t":"Тегеранская конференция «Большой тройки» состоялась в __________ году."},{"l":"Б","t":"Советский авиаконструктор периода Великой Отечественной войны – __________."},{"l":"В","t":"5–6 декабря 1941 г. началось контрнаступление Красной армии под городом __________."}],"options":["С.В. Ильюшин","1944","В.А. Дегтярёв","Москва","Сталинград","1943"],"answer":"614","battles":["moscow"]},{"id":"qBA727C","type":"gap","items":[{"l":"А","t":"Приказ № 227 («Ни шагу назад!») был издан в __________ года."},{"l":"Б","t":"Созданный во время войны Государственный Комитет Обороны СССР возглавлял __________."},{"l":"В","t":"Крупное танковое сражение под Прохоровкой произошло во время __________ битвы."}],"options":["В.М. Молотов","июль 1942","Курская","Сталинградская","июль 1943","И.В. Сталин"],"answer":"263","battles":["stalingrad","kursk"]},{"id":"qC43276","type":"gap","items":[{"l":"А","t":"Результатом __________ битвы стало пленение более 90 тысяч гитлеровцев во главе с фельдмаршалом Ф. Паулюсом."},{"l":"Б","t":"Войсками 1-го Белорусского фронта в Берлинской операции командовал __________."},{"l":"В","t":"Народно-освободительная армия под командованием И. Броз Тито оказала Красной армии большую помощь при освобождении __________."}],"options":["Московская","Польша","Сталинградская","Г.К. Жуков","Н.Ф. Ватутин","Югославия"],"answer":"346","battles":["stalingrad","berlin"]},{"id":"q36207B","type":"gap","items":[{"l":"А","t":"В июне 1944 г. Второй фронт был открыт в северной __________."},{"l":"Б","t":"В ходе Курской битвы от немецко-фашистских войск был освобождён город __________."},{"l":"В","t":"Полное освобождение Ленинграда от вражеской блокады произошло в __________ году."}],"options":["1944","1943","Белгород","Франция","Италия","Минск"],"answer":"431","battles":["kursk","leningrad-novgorod"]},{"id":"qF95FBF","type":"gap","items":[{"l":"А","t":"Знаменитый Дом Павлова находится в городе, в годы Великой Отечественной войны называвшемся __________."},{"l":"Б","t":"Полное освобождение Ленинграда от вражеской блокады произошло в __________ году."},{"l":"В","t":"Город Кёнигсберг был взят в результате __________ операции Красной армии."}],"options":["Восточно-Прусская","1943","Сталинград","1944","Висло-Одерская","Брест-Литовск"],"answer":"341","battles":["stalingrad","leningrad-novgorod","prussia"]},{"id":"qAF2CB5","type":"gap","items":[{"l":"А","t":"В ходе операции советских войск «Багратион» был освобождён город __________."},{"l":"Б","t":"Один из организаторов подпольной антифашистской организации «Молодая гвардия» – __________."},{"l":"В","t":"В ходе Московской битвы произошёл бой у __________."}],"options":["О.В. Кошевой","станция Прохоровка","Киев","разъезд Дубосеково","Минск","М.В. Кантария"],"answer":"514","battles":["bagration","moscow"]},{"id":"qE8A6BA","type":"gap","items":[{"l":"А","t":"Первый за время Великой Отечественной войны салют был дан в Москве 5 августа __________ года."},{"l":"Б","t":"Конструкторы Ж.Я. Котин и М.И. Кошкин прославились созданием новых моделей __________."},{"l":"В","t":"Сражение за Зееловские высоты предшествовало штурму города __________."}],"options":["боевые самолёты","Варшава","Берлин","1943","танки","1942"],"answer":"453","battles":["kursk","berlin"]},{"id":"qA07B12","type":"gap","items":[{"l":"А","t":"Одним из руководителей подпольной молодёжной организации «Молодая гвардия» был __________."},{"l":"Б","t":"Восточно-Прусская операция началась в __________ г."},{"l":"В","t":"В ходе __________ битвы существенную помощь Красной армии оказали советские партизаны, осуществив операцию «Рельсовая война»."}],"options":["О.В. Кошевой","Московская","1944","Курская","Л.М. Доватор","1945"],"answer":"164","battles":["prussia","kursk"]},{"id":"q90B219","type":"gap","items":[{"l":"А","t":"Встреча советских и американских солдат произошла 25 апреля 1945 г. на реке __________."},{"l":"Б","t":"Командующим 64-й армией, защищавшей Сталинград, был __________."},{"l":"В","t":"В 1941 г. Красная армия освободила от фашистов город __________."}],"options":["М.С. Шумилов","Орёл","Висла","Клин","Эльба","И.В. Панфилов"],"answer":"514","battles":["stalingrad","moscow","berlin"]},{"id":"qCBDA2B","type":"gap","items":[{"l":"А","t":"Председателем Государственного Комитета Обороны СССР в годы Великой Отечественной войны был __________."},{"l":"Б","t":"Официальное решение США о распространении ленд-лиза на СССР было принято в __________ году."},{"l":"В","t":"В августе 1945 г. СССР вступил в войну с __________."}],"options":["1941","И.В. Сталин","1942","В.М. Молотов","Япония","Италия"],"answer":"215","battles":[]},{"id":"q9DA22C","type":"gap","items":[{"l":"А","t":"В ходе Великой Отечественной войны корабли Черноморского флота принимали активное участие в обороне __________."},{"l":"Б","t":"Об отказе Японии от нападения на СССР в конце 1941 г. и начале 1942 г. сообщал советский разведчик __________."},{"l":"В","t":"В Курской битве и Белорусской операции принимал участие французский __________ полк «Нормандия – Неман»."}],"options":["Кронштадт и Выборг","Р. Зорге","Одесса и Севастополь","авиационный","танковый","Ю.Б. Левитан"],"answer":"324","battles":["sevastopol","odessa-krym","bagration"]},{"id":"q8D6E26","type":"gap","items":[{"l":"А","t":"Создателями новых типов боевых самолётов в годы Великой Отечественной войны были __________."},{"l":"Б","t":"Встреча войск 1-го Украинского фронта с войсками 1-й армии США произошла на реке __________."},{"l":"В","t":"Следствием успешного проведения советскими войсками __________ операции стал выход Румынии из войны на стороне Германии."}],"options":["В.А. Дегтярёв, Г.С. Шпагин","Неман","Ясско-Кишинёвская","С.А. Лавочкин, А.С. Яковлев","Эльба","Висло-Одерская"],"answer":"453","battles":["iassy","berlin"]},{"id":"q4E5FDE","type":"gap","items":[{"l":"А","t":"План вторжения в СССР и разгрома советских вооружённых сил, разработанный верховным главнокомандованием фашистской Германии, получил кодовое название __________."},{"l":"Б","t":"Ответственность за неудачи Красной армии на западном направлении в первые дни Великой Отечественной войны была возложена на группу генералов во главе с __________."},{"l":"В","t":"Операции по высадке англо-американских войск на северо-западе __________ было присвоено кодовое название «Оверлорд»."}],"options":["Испания","К.Е. Ворошилов","Франция","Д.Г. Павлов","«Тайфун»","«Барбаросса»"],"answer":"643","battles":[]},{"id":"q0876DA","type":"gap","items":[{"l":"А","t":"В 1943 г. произошла __________ битва."},{"l":"Б","t":"Командующий 62-й армией, особо отличившейся в Сталинградской битве, – __________."},{"l":"В","t":"Минск был освобождён от фашистов в __________ году."}],"options":["Московская","В.И. Чуйков","К.К. Рокоссовский","1944","1943","Курская"],"answer":"624","battles":["kursk","stalingrad","bagration"]},{"id":"q81A5D1","type":"gap","items":[{"l":"А","t":"В водружении Знамени Победы на здании рейхстага участвовал __________."},{"l":"Б","t":"В 1944 г. от немецко-фашистских войск был освобождён город __________."},{"l":"В","t":"Приказ № 227 («Ни шагу назад!») был издан в __________ году."}],"options":["1942","Орёл","Д.М. Карбышев","М.А. Егоров","1943","Севастополь"],"answer":"461","battles":["berlin","odessa-krym","stalingrad"]},{"id":"q3ACE56","type":"gap","items":[{"l":"А","t":"Командир группы советских бойцов, которая осенью 1942 г. обороняла дом в центре Сталинграда, – __________."},{"l":"Б","t":"Курская битва началась в __________ 1943 г."},{"l":"В","t":"В феврале 1945 г. состоялась __________ конференция «Большой тройки»."}],"options":["Ялтинская","Тегеранская","В.Г. Клочков","сентябрь","июль","Я.Ф. Павлов"],"answer":"651","battles":["stalingrad","kursk"]},{"id":"q43E4A8","type":"gap","items":[{"l":"А","t":"Осенью 1943 г. советские войска освободили город __________."},{"l":"Б","t":"Одной из армий, защищавших Сталинград, командовал __________."},{"l":"В","t":"В апреле 1945 г. началась __________ операция Красной армии."}],"options":["В.И. Чуйков","Киев","Севастополь","Висло-Одерская","И.В. Панфилов","Берлинская"],"answer":"216","battles":["dnepr","stalingrad","berlin"]},{"id":"q2CB1AE","type":"gap","items":[{"l":"А","t":"Вяземская оборонительная операция осуществлялась Красной армией в __________ году."},{"l":"Б","t":"В руководстве Центральным штабом партизанского движения при Ставке Верховного Главнокомандования участвовал __________."},{"l":"В","t":"В начале февраля 1945 г. состоялась __________ конференция лидеров СССР, США и Великобритании."}],"options":["Тегеранская","И.Н. Кожедуб","П.К. Пономаренко","1941","1942","Ялтинская"],"answer":"436","battles":["moscow"]},{"id":"q21F7A6","type":"gap","items":[{"l":"А","t":"5 августа 1943 г. Красная армия освободила от фашистов города __________ и Белгород."},{"l":"Б","t":"Советский разведчик в период Второй мировой войны – __________."},{"l":"В","t":"Сталинградская битва началась в __________ году."}],"options":["Р. Зорге","1943","Ю.Б. Левитан","Орёл","1942","Курск"],"answer":"415","battles":["kursk","stalingrad"]},{"id":"qA244C2","type":"gap","items":[{"l":"А","t":"Советский разведчик, партизан, который, выдавая себя за немецкого офицера в Ровно и Львове, добывал ценную информацию, уничтожил нескольких видных гитлеровцев, – __________."},{"l":"Б","t":"Операция Красной армии «Уран» началась в __________ году."},{"l":"В","t":"В период Великой Отечественной войны фашистам не удалось захватить город __________."}],"options":["Москва","Ю.Б. Левитан","Н.И. Кузнецов","1943","Минск","1942"],"answer":"361","battles":["stalingrad","moscow"]},{"id":"q9B9FC1","type":"gap","items":[{"l":"А","t":"Немецкое наступление на Центральном направлении было приостановлено в районе __________, где советские войска держали оборону в июле – августе 1941 г."},{"l":"Б","t":"Командирами крупных партизанских соединений в годы Великой Отечественной войны были __________."},{"l":"В","t":"План наступления фашистских войск, которое должно было завершиться окружением и взятием Москвы, назывался __________."}],"options":["Смоленск","«Цитадель»","Севастополь","С.А. Ковпак и А.Ф. Фёдоров","«Тайфун»","В.И. Зайцев и Я.Ф. Павлов"],"answer":"145","battles":["smolensk","moscow"]},{"id":"q62A3C4","type":"gap","items":[{"l":"А","t":"Красная армия перешла в наступление в ходе Сталинградской битвы в __________ 1942 г."},{"l":"Б","t":"Маршал Советского Союза в период Великой Отечественной войны – __________."},{"l":"В","t":"5 августа 1943 г. от фашистов был освобождён г. __________."}],"options":["К.К. Рокоссовский","Киев","ноябрь","В.В. Талалихин","июль","Орёл"],"answer":"316","battles":["stalingrad","kursk"]},{"id":"q3810CC","type":"gap","items":[{"l":"А","t":"Сталинградская битва завершилась в феврале __________ года."},{"l":"Б","t":"В ходе __________ битвы состоялось танковое сражение под Прохоровкой."},{"l":"В","t":"Главнокомандующим советскими войсками на Дальнем Востоке в войне с Японией был __________."}],"options":["Сталинградская","1944","А.М. Василевский","Курская","1943","И.Д. Черняховский"],"answer":"543","battles":["stalingrad","kursk"]},{"id":"q84C3C9","type":"gap","items":[{"l":"А","t":"В __________ г. наступающие советские войска освободили узников Освенцима."},{"l":"Б","t":"Наркомом иностранных дел СССР в период Великой Отечественной войны был __________."},{"l":"В","t":"Массовый героизм советских солдат, проявленный ими в боях летом – осенью 1941 г., стал одной из причин провала плана __________."}],"options":["В.М. Молотов","«Цитадель»","«Барбаросса»","ноябрь 1943","К.Е. Ворошилов","январь 1945"],"answer":"613","battles":["vistula-oder","moscow"]},{"id":"q109E68","type":"gap","items":[{"l":"А","t":"Всей полнотой военной, политической и хозяйственной власти в СССР в годы Великой Отечественной войны обладал(-а) __________."},{"l":"Б","t":"В июле 1942 г. началась __________ битва."},{"l":"В","t":"Об отказе Японии от нападения на СССР в конце 1941 г. и начале 1942 г. сообщил советский разведчик __________."}],"options":["Р. Зорге","Государственный Комитет Обороны","М. Джалиль","Курская","Ставка Верховного Главнокомандования","Сталинградская"],"answer":"261","battles":["stalingrad"]},{"id":"qF0603A","type":"gap","items":[{"l":"А","t":"В блокадном Ленинграде над Седьмой (Ленинградской) симфонией работал __________."},{"l":"Б","t":"Союзницей Германии в ходе Второй мировой войны была __________."},{"l":"В","t":"Стратегическая наступательная операция Красной армии «Уран» началась в __________ году."}],"options":["Югославия","1942","Ю.Б. Левитан","Румыния","Д.Д. Шостакович","1944"],"answer":"542","battles":["leningrad","stalingrad"]},{"id":"qB27F3F","type":"gap","items":[{"l":"А","t":"В ноябре 1943 г. советские войска освободили город __________."},{"l":"Б","t":"В должности начальника Генерального штаба Красной армии деятельное участие в разработке и осуществлении крупных операций на советско-германском фронте принимал __________."},{"l":"В","t":"В ходе __________ стратегической операции части Красной армии разгромили войска милитаристской Японии."}],"options":["Маньчжурская","Киев","А.М. Василевский","Прага","Д.М. Карбышев","Балатонская"],"answer":"231","battles":["dnepr"]},{"id":"q97708B","type":"gap","items":[{"l":"А","t":"Операции «Рельсовая война» и «Концерт» были осуществлены советскими партизанами в __________ году."},{"l":"Б","t":"Командиром крупного партизанского соединения был __________."},{"l":"В","t":"«Дорога жизни» связывала со страной окружённый фашистами город __________."}],"options":["В.И. Чуйков","Ленинград","Севастополь","1942","С.А. Ковпак","1943"],"answer":"652","battles":["kursk","leningrad"]},{"id":"q9AA582","type":"gap","items":[{"l":"А","t":"В начале Великой Отечественной войны поставки по ленд-лизу осуществлялись в порты __________."},{"l":"Б","t":"После ампутации обеих ног смог вернуться в строй и сбить в воздушных боях семь вражеских самолётов лётчик __________."},{"l":"В","t":"Продвижению союзников в Западной Европе способствовала развернувшаяся на советско-германском фронте операция __________."}],"options":["«Багратион»","Мурманск и Архангельск","Севастополь и Одесса","А.П. Маресьев","А.М. Матросов","«Уран»"],"answer":"241","battles":["bagration"]},{"id":"qC39898","type":"word","q":"Союз государств и народов, боровшихся во Второй мировой войне против блока Германии, Италии и Японии и их сателлитов, называется антигитлеровская _____________________.","answer":"коалиция|антигитлеровская коалиция","battles":[]},{"id":"qDECD37","type":"word","q":"Фронт вооружённой борьбы против нацистской Германии, который США и Великобритания открыли 6 июня 1944 г. вторжением своих войск в Северо-Западную Францию, получил в российской исторической литературе название ____________, или западноевропейский (западный), фронт.","answer":"второй|второй фронт","battles":[]}];
+
+function shortTitle(b){ return b.title.split('. ')[0].replace(/\s*\([^)]*\)/g, ''); }
+function battlesOf(t){ return t.battles.map(findBattle).filter(Boolean); }
+function countTests(id){ return TESTS.filter(t => t.battles.indexOf(id) >= 0).length; }
+TESTS.forEach((t, i) => { const idx = battlesOf(t).map(b => +b.index); t._o = idx.length ? Math.min.apply(null, idx) : 99; t._i = i; });
+TESTS.sort((a, b) => (a._o - b._o) || (a._i - b._i));
+
+function blankify(html){ return html.replace(/_{2,}/g, '<span class="blank"></span>'); }
+
+function buildTest(t, n){
+const card = el('div', 'test'); card.dataset.id = t.id; card.dataset.state = '';
+const num = String(n).padStart(2, '0');
+let h = '';
+if(t.type === 'gap'){
+h += '<div class="test-head"><span class="task-num">' + num + '</span><span class="test-kind">Заполните пропуски</span></div>';
+h += '<ol class="test-items">' + t.items.map(it => '<li><span class="ltr">' + it.l + ')</span>' + blankify(escapeHtml(it.t)) + '</li>').join('') + '</ol>';
+h += '<div class="test-opts-label">Пропущенные элементы</div><ul class="test-opts">' + t.options.map((o, i) => '<li><span class="opt-n">' + (i + 1) + ')</span>' + escapeHtml(o) + '</li>').join('') + '</ul>';
+h += '<div class="picks">' + t.items.map(it => '<label class="pick"><span>' + it.l + '</span><select class="pick-sel" data-l="' + it.l + '" aria-label="Ответ для ' + it.l + '"><option value="">—</option>' + [1,2,3,4,5,6].map(d => '<option value="' + d + '">' + d + '</option>').join('') + '</select></label>').join('') + '<button class="check-btn" type="button">Проверить</button></div>';
+} else {
+h += '<div class="test-head"><span class="task-num">' + num + '</span><span class="test-kind">Впишите слово</span></div>';
+h += '<p class="task-q" style="margin-bottom:.8rem">' + blankify(escapeHtml(t.q)) + '</p>';
+h += '<div class="answer-row"><input type="text" class="answer-input" placeholder="Введите ответ..."><button class="check-btn" type="button">Проверить</button></div>';
+}
+h += '<div class="result"></div>';
+const bs = battlesOf(t);
+if(bs.length) h += '<div class="test-tags">' + bs.map(b => '<a href="#/battle/' + b.id + '">' + escapeHtml(shortTitle(b)) + '</a>').join('') + '</div>';
+card.innerHTML = h;
+const result = card.querySelector('.result'), btn = card.querySelector('.check-btn');
+const sels = Array.prototype.slice.call(card.querySelectorAll('.pick-sel')); const input = card.querySelector('.answer-input');
+function setState(s){ card.dataset.state = s; card.dispatchEvent(new CustomEvent('statechange', {bubbles:true})); }
+function clear(){ sels.forEach(s => s.classList.remove('correct','wrong')); if(input) input.classList.remove('correct','wrong'); result.className = 'result'; result.innerHTML = ''; if(card.dataset.state) setState(''); }
+card.resetTest = function(){ sels.forEach(s => { s.value = ''; }); if(input) input.value = ''; clear(); };
+function check(){
+if(t.type === 'gap'){
+const vals = sels.map(s => s.value);
+if(vals.some(v => !v)){ result.className = 'result show fail'; result.innerHTML = '<span class="tag">ВНИМАНИЕ</span> Выберите цифру для каждой буквы.'; return; }
+const ok = vals.join('') === t.answer;
+sels.forEach((s, i) => { s.classList.remove('correct','wrong'); s.classList.add(vals[i] === t.answer[i] ? 'correct' : 'wrong'); });
+if(ok){ result.className = 'result show ok'; result.innerHTML = '<span class="tag">ВЕРНО</span>'; }
+else { const dec = t.items.map((it, i) => it.l + ' — ' + escapeHtml(t.options[+t.answer[i] - 1])).join('; '); result.className = 'result show fail'; result.innerHTML = '<span class="tag">НЕВЕРНО</span> Правильный ответ: <strong>' + t.answer + '</strong> (' + dec + ')'; }
+setState(ok ? 'ok' : 'bad');
+} else {
+const user = normalize(input.value);
+if(!user){ result.className = 'result show fail'; result.innerHTML = '<span class="tag">ВНИМАНИЕ</span> Введите ответ.'; return; }
+const list = t.answer.split('|'); const ok = list.some(a => normalize(a) === user);
+input.classList.remove('correct','wrong'); input.classList.add(ok ? 'correct' : 'wrong');
+if(ok){ result.className = 'result show ok'; result.innerHTML = '<span class="tag">ВЕРНО</span>'; }
+else { result.className = 'result show fail'; result.innerHTML = '<span class="tag">НЕВЕРНО</span> Правильный ответ: <strong>' + escapeHtml(list[0]) + '</strong>'; }
+setState(ok ? 'ok' : 'bad');
+}
+}
+btn.addEventListener('click', check);
+sels.forEach(s => s.addEventListener('change', clear));
+if(input){ input.addEventListener('input', clear); input.addEventListener('keypress', e => { if(e.key === 'Enter') check(); }); }
+return card;
+}
+
+function renderTests(sel){
+const root = $('#app'); root.innerHTML = '';
+const wrap = el('div', 'view battle-page tests-page');
+const back = el('a', 'back'); back.href = '#/'; back.innerHTML = '← Назад к хронике'; wrap.appendChild(back);
+const title = el('div', 'page-title');
+title.innerHTML = '<span class="num">ТРЕНАЖЁР</span><h1>Тестовые задания</h1><div class="date">Заполните пропуски и выберите цифры — как в части 1 ЕГЭ</div>';
+wrap.appendChild(title);
+
+const withTests = BATTLES.filter(b => countTests(b.id) > 0);
+const years = []; withTests.forEach(b => { if(years.indexOf(b.year) < 0) years.push(b.year); });
+const hasCommon = TESTS.some(t => !t.battles.length);
+let fYear = 'all', fBattle = (sel && withTests.some(b => b.id === sel)) ? sel : 'all';
+
+const bar = el('div', 'tests-filters');
+const chips = [{k:'all', l:'Все'}].concat(years.map(y => ({k:String(y), l:String(y)}))).concat(hasCommon ? [{k:'common', l:'Общие'}] : []);
+chips.forEach(c => { const b = el('button', 'chip', c.l); b.type = 'button'; b.dataset.k = c.k; bar.appendChild(b); });
+const select = el('select', 'tests-select'); select.setAttribute('aria-label', 'Фильтр по сражению');
+select.innerHTML = '<option value="all">Все сражения</option>' + withTests.map(b => '<option value="' + b.id + '">№ ' + b.index + ' · ' + escapeHtml(shortTitle(b)) + ' (' + countTests(b.id) + ')</option>').join('');
+bar.appendChild(select); wrap.appendChild(bar);
+
+const summary = el('div', 'tests-summary');
+summary.innerHTML = '<span id="testsStat"></span><button class="tests-reset" type="button">Сбросить ответы</button>';
+wrap.appendChild(summary);
+
+const list = el('div', 'tests-list');
+const cards = TESTS.map((t, i) => { const c = buildTest(t, i + 1); list.appendChild(c); return c; });
+wrap.appendChild(list);
+const footer = el('footer'); footer.textContent = '1941 — 1945 · Тесты'; wrap.appendChild(footer);
+root.appendChild(wrap); window.scrollTo({top:0, behavior:'instant'});
+
+function visible(t){
+if(fBattle !== 'all') return t.battles.indexOf(fBattle) >= 0;
+if(fYear === 'all') return true;
+if(fYear === 'common') return !t.battles.length;
+return battlesOf(t).some(b => String(b.year) === fYear);
+}
+function update(){
+let total = 0, done = 0, ok = 0;
+cards.forEach((c, i) => {
+const show = visible(TESTS[i]); c.classList.toggle('hidden', !show);
+if(show){ total++; if(c.dataset.state){ done++; if(c.dataset.state === 'ok') ok++; } }
+});
+$('#testsStat').innerHTML = 'Заданий: <strong>' + total + '</strong> · проверено: <strong>' + done + '</strong> · верно: <strong>' + ok + '</strong>';
+bar.querySelectorAll('.chip').forEach(b => b.classList.toggle('active', fBattle === 'all' && b.dataset.k === fYear));
+select.value = fBattle;
+}
+bar.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { fYear = b.dataset.k; fBattle = 'all'; try { history.replaceState(null, '', '#/tasks'); } catch(e){} update(); }));
+select.addEventListener('change', () => { fBattle = select.value; fYear = 'all'; try { history.replaceState(null, '', fBattle === 'all' ? '#/tasks' : '#/tasks/' + fBattle); } catch(e){} update(); });
+list.addEventListener('statechange', update);
+summary.querySelector('.tests-reset').addEventListener('click', () => { cards.forEach(c => c.resetTest()); update(); });
+update();
+}
+
 function route(){
 const hash = location.hash || '#/';
 const m = hash.match(/^#\/battle\/(.+)$/);
-if(m){ renderBattle(m[1]); } else { renderIndex(); }
+const tm = hash.match(/^#\/tasks(?:\/(.+))?$/);
+if(m){ renderBattle(m[1]); } else if(tm){ renderTests(tm[1]); } else { renderIndex(); }
 }
 window.addEventListener('hashchange', route);
 route();
